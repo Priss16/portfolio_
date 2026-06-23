@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Get in touch with Prisca M — Email, LinkedIn, GitHub, and other profiles." />
+  <title>Contact Me | Prisca M</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Fira+Code:wght@300;400;500&display=swap"
+    rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- AOS Animation -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+
+  <!-- SCROLL PROGRESS BAR -->
+  <div id="scrollProgress"></div>
+  <!-- TOAST CONTAINER -->
+  <div id="toastContainer"></div>
+
+  <!-- LOADING SCREEN -->
+  <div id="loader">
+    <div class="loader-inner">
+      <div class="loader-ring"></div>
+      <span class="loader-text">PM</span>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="nav-logo">Prisca<span>.</span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="about.html" class="nav-link">About</a></li>
+      <li><a href="projects.html" class="nav-link">Projects</a></li>
+      <li><a href="experience.html" class="nav-link">Experience</a></li>
+      <li><a href="achievements.html" class="nav-link">Achievements</a></li>
+      <li><a href="contact.html" class="nav-link">Contact</a></li>
+    </ul>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+      <i class="fas fa-moon" id="themeIcon"></i>
+    </button>
+  </nav>
+
+  <!-- CONTACT HERO -->
+  <section class="section" style="padding-top: 130px; padding-bottom: 40px;">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up" style="margin-bottom: 0;">
+        <span class="section-tag">Let's Connect</span>
+        <h2 class="section-title">Contact <span class="gradient-text">Me</span></h2>
+        <p style="max-width: 600px; margin: 16px auto 0; color: var(--text-muted);">
+          Reach out for internship opportunities, project collaborations, or competitive coding discussions.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CODING PROFILES BAR -->
+  <section class="section section-alt" style="padding: 60px 0;">
+    <div class="container">
+      <div class="profiles-grid">
+        <a href="https://github.com/Priss16" target="_blank" class="profile-card glass-card github" data-aos="fade-up"
+          data-aos-delay="100">
+          <i class="fab fa-github"></i>
+          <h3>GitHub</h3>
+          <p>@Priss16</p>
+          <span>View Projects <i class="fas fa-arrow-right"></i></span>
+        </a>
+        <a href="http://linkedin.com/in/prisca-m-288650367" target="_blank" class="profile-card glass-card linkedin"
+          data-aos="fade-up" data-aos-delay="200">
+          <i class="fab fa-linkedin"></i>
+          <h3>LinkedIn</h3>
+          <p>prisca-m-288650367</p>
+          <span>Connect <i class="fas fa-arrow-right"></i></span>
+        </a>
+        <a href="https://leetcode.com/u/priss_16/" target="_blank" class="profile-card glass-card leetcode"
+          data-aos="fade-up" data-aos-delay="300">
+          <i class="fas fa-code"></i>
+          <h3>LeetCode</h3>
+          <p>1000+ Problems Solved</p>
+          <span>View Profile <i class="fas fa-arrow-right"></i></span>
+        </a>
+        <a href="https://www.skillrack.com" target="_blank" class="profile-card glass-card skillrack" data-aos="fade-up"
+          data-aos-delay="400">
+          <i class="fas fa-award"></i>
+          <h3>Skillrack</h3>
+          <p>895+ Medals</p>
+          <span>View Profile <i class="fas fa-arrow-right"></i></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section class="section" id="contact" style="padding-top: 60px;">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info" data-aos="fade-right">
+          <h3>Let's Work Together</h3>
+          <p>I'm actively looking for internship opportunities and exciting projects to collaborate on. Feel free to
+            reach out — I'd love to hear from you!</p>
+          <div class="contact-items">
+            <a href="tel:+916385624947" class="contact-item glass-card" data-action="Tap to call" aria-label="Call Prisca at +91 6385624947">
+              <div class="contact-icon"><i class="fas fa-phone"></i></div>
+              <div>
+                <span class="contact-label">Phone</span>
+                <span class="contact-val">+91 6385624947</span>
+              </div>
+            </a>
+            <a href="mailto:mariaprisca1627@gmail.com" class="contact-item glass-card" data-action="Open mail app" aria-label="Email Prisca at mariaprisca1627@gmail.com">
+              <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+              <div>
+                <span class="contact-label">Email</span>
+                <span class="contact-val">mariaprisca1627@gmail.com <button class="copy-email-btn" id="copyEmailBtn" title="Copy email" onclick="event.preventDefault(); copyEmail();"><i class="fas fa-copy"></i></button></span>
+              </div>
+            </a>
+            <a href="https://github.com/Priss16" target="_blank" class="contact-item glass-card">
+              <div class="contact-icon"><i class="fab fa-github"></i></div>
+              <div>
+                <span class="contact-label">GitHub</span>
+                <span class="contact-val">github.com/Priss16</span>
+              </div>
+            </a>
+            <a href="http://linkedin.com/in/prisca-m-288650367" target="_blank" class="contact-item glass-card">
+              <div class="contact-icon"><i class="fab fa-linkedin"></i></div>
+              <div>
+                <span class="contact-label">LinkedIn</span>
+                <span class="contact-val">prisca-m-288650367</span>
+              </div>
+            </a>
+          </div>
+
+          <div class="resume-section glass-card" data-aos="fade-up">
+            <h3><i class="fas fa-file-pdf"></i> Download Resume</h3>
+            <p>Get my complete resume with all details, projects, and achievements.</p>
+            <a href="resume.pdf" download="Prisca_M_Resume.pdf" class="btn btn-primary" id="downloadResume">
+              <i class="fas fa-download"></i> Download PDF
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-form-wrap" data-aos="fade-left">
+          <div class="glass-card contact-form-card">
+            <h3>Send a Message</h3>
+            <!-- SUCCESS BANNER -->
+            <div id="formSuccess" class="form-success hidden">
+              <i class="fas fa-check-circle"></i> Message sent! I'll get back to you soon. 🚀
+            </div>
+            <!-- ERROR BANNER -->
+            <div id="formError" class="form-success hidden"
+              style="background:rgba(255,95,87,0.12); border-color:#ff5f57; color:#ff5f57;">
+              <i class="fas fa-exclamation-circle"></i> Something went wrong. Please try again or email directly.
+            </div>
+
+            <!-- Formspree form — messages go to mariaprisca1627@gmail.com -->
+            <!-- ACTION SETUP: Replace xyzabcde below with your real Formspree form ID -->
+            <!-- ⚠️ ACTION REQUIRED: Go to https://formspree.io → Create New Form → add mariaprisca1627@gmail.com → copy your form ID → replace "YOUR_FORM_ID" below -->
+            <form id="contactForm" action="https://formspree.io/f/mrevrlae" method="POST" novalidate>
+              <!-- Hidden field so Formspree routes reply to sender's email -->
+              <input type="hidden" name="_replyto" id="replyToField" />
+
+              <div class="form-group">
+                <label for="nameInput">Full Name</label>
+                <input type="text" id="nameInput" name="name" placeholder="Your name" autocomplete="off" required />
+                <span class="form-error" id="nameError"></span>
+              </div>
+              <div class="form-group">
+                <label for="emailInput">Email Address</label>
+                <input type="email" id="emailInput" name="email" placeholder="your@email.com" autocomplete="off"
+                  required />
+                <span class="form-error" id="emailError"></span>
+              </div>
+              <div class="form-group">
+                <label for="subjectInput">Subject</label>
+                <input type="text" id="subjectInput" name="subject" placeholder="Internship / Collaboration / Other"
+                  autocomplete="off" />
+              </div>
+              <div class="form-group">
+                <label for="messageInput">Message</label>
+                <textarea id="messageInput" name="message" rows="5" placeholder="Write your message here..."
+                  required maxlength="1000"></textarea>
+                <div class="char-counter" id="charCounter">0 / 1000</div>
+                <span class="form-error" id="messageError"></span>
+              </div>
+              <button type="submit" class="btn btn-primary w-100" id="sendBtn">
+                <i class="fas fa-paper-plane"></i> Send Message
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <span class="nav-logo">Prisca<span>.</span></span>
+          <p>CSE Student | Cybersecurity Enthusiast | Web Developer</p>
+        </div>
+        <div class="footer-links">
+          <a href="about.html">About</a>
+          <a href="projects.html">Projects</a>
+          <a href="experience.html">Experience</a>
+          <a href="achievements.html">Achievements</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div class="footer-socials">
+          <a href="https://github.com/Priss16" target="_blank"><i class="fab fa-github"></i></a>
+          <a href="http://linkedin.com/in/prisca-m-288650367" target="_blank"><i class="fab fa-linkedin"></i></a>
+          <a href="mailto:mariaprisca1627@gmail.com"><i class="fas fa-envelope"></i></a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>Designed & Built with <i class="fas fa-heart" style="color:var(--accent)"></i> by <strong>Prisca M</strong>
+          &copy; 2025</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BACK TO TOP -->
+  <button class="back-top" id="backTop" aria-label="Back to top">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <!-- AOS JS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    /* ===== SCROLL PROGRESS BAR ===== */
+    const scrollBar = document.getElementById('scrollProgress');
+    window.addEventListener('scroll', () => {
+      const doc = document.documentElement;
+      const pct = (doc.scrollTop / (doc.scrollHeight - doc.clientHeight)) * 100;
+      if (scrollBar) scrollBar.style.width = pct + '%';
+    });
+
+    /* ===== TOAST HELPER ===== */
+    function showToast(icon, msg, color) {
+      const tc = document.getElementById('toastContainer');
+      if (!tc) return;
+      const t = document.createElement('div');
+      t.className = 'toast';
+      t.innerHTML = `<span class="toast-icon" style="color:${color||'var(--primary)'}">${icon}</span> ${msg}`;
+      tc.appendChild(t);
+      requestAnimationFrame(() => { requestAnimationFrame(() => t.classList.add('show')); });
+      setTimeout(() => {
+        t.classList.remove('show');
+        setTimeout(() => t.remove(), 400);
+      }, 3500);
+    }
+
+    /* ===== COPY EMAIL ===== */
+    function copyEmail() {
+      navigator.clipboard.writeText('mariaprisca1627@gmail.com').then(() => {
+        showToast('📋', 'Email address copied!', 'var(--primary)');
+        const btn = document.getElementById('copyEmailBtn');
+        if (btn) { btn.innerHTML = '<i class="fas fa-check"></i>'; setTimeout(() => { btn.innerHTML = '<i class="fas fa-copy"></i>'; }, 2000); }
+      }).catch(() => showToast('⚠️', 'Copy not supported in this browser', '#febc2e'));
+    }
+
+    /* ===== CHARACTER COUNTER ===== */
+    const msgInput = document.getElementById('messageInput');
+    const charCounter = document.getElementById('charCounter');
+    if (msgInput && charCounter) {
+      msgInput.addEventListener('input', () => {
+        const len = msgInput.value.length;
+        charCounter.textContent = `${len} / 1000`;
+        charCounter.className = 'char-counter' + (len > 900 ? ' limit' : len > 700 ? ' warn' : '');
+      });
+    }
+
+    /* ===== FORMSPREE CONTACT FORM ===== */
+    const contactForm = document.getElementById('contactForm');
+    const sendBtn = document.getElementById('sendBtn');
+    const formSuccess = document.getElementById('formSuccess');
+    const formError = document.getElementById('formError');
+
+    if (contactForm) {
+      contactForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const name = document.getElementById('nameInput').value.trim();
+        const email = document.getElementById('emailInput').value.trim();
+        const message = document.getElementById('messageInput').value.trim();
+
+        // Clear errors
+        ['nameError','emailError','messageError'].forEach(id => {
+          const el = document.getElementById(id); if (el) el.textContent = '';
+        });
+
+        let valid = true;
+        if (!name) { document.getElementById('nameError').textContent = 'Name is required.'; valid = false; }
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          document.getElementById('emailError').textContent = 'Valid email required.'; valid = false;
+        }
+        if (!message || message.length < 10) {
+          document.getElementById('messageError').textContent = 'Message must be at least 10 characters.'; valid = false;
+        }
+        if (!valid) return;
+
+        // Sync reply-to
+        document.getElementById('replyToField').value = email;
+
+        // Loading state
+        sendBtn.disabled = true;
+        sendBtn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Sending…';
+
+        try {
+          const response = await fetch(contactForm.action, {
+            method: 'POST',
+            headers: { 'Accept': 'application/json' },
+            body: new FormData(contactForm)
+          });
+
+          if (response.ok) {
+            contactForm.style.display = 'none';
+            formSuccess.classList.remove('hidden');
+            formSuccess.style.display = 'flex';
+            formError.classList.add('hidden');
+            showToast('🚀', 'Message sent! I'll reply soon.', '#10b981');
+          } else {
+            const data = await response.json();
+            // Formspree returns errors array on validation failures
+            throw new Error(data.error || 'Non-OK response');
+          }
+        } catch (err) {
+          formError.classList.remove('hidden');
+          formError.style.display = 'flex';
+          sendBtn.disabled = false;
+          sendBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Message';
+          showToast('❌', 'Couldn't send. Try emailing directly.', '#ff5f57');
+        }
+      });
+    }
+  </script>
+</body>
+
+</html>

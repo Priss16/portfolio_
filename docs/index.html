@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Prisca M — Computer Science & Engineering Student | Cybersecurity Enthusiast | Web Developer" />
+  <meta name="keywords" content="Prisca M, portfolio, CSE, cybersecurity, web developer, Python, Java" />
+  <meta name="author" content="Prisca M" />
+  <title>Prisca M | CSE Portfolio</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Fira+Code:wght@300;400;500&display=swap"
+    rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- AOS Animation -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+
+  <!-- SCROLL PROGRESS BAR -->
+  <div id="scrollProgress"></div>
+
+  <!-- LOADING SCREEN -->
+  <div id="loader">
+    <div class="loader-inner">
+      <div class="loader-ring"></div>
+      <span class="loader-text">PM</span>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="nav-logo">Prisca<span>.</span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="about.html" class="nav-link">About</a></li>
+      <li><a href="projects.html" class="nav-link">Projects</a></li>
+      <li><a href="experience.html" class="nav-link">Experience</a></li>
+      <li><a href="achievements.html" class="nav-link">Achievements</a></li>
+      <li><a href="contact.html" class="nav-link">Contact</a></li>
+    </ul>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+      <i class="fas fa-moon" id="themeIcon"></i>
+    </button>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero" id="home">
+    <div class="hero-bg">
+      <div class="hero-grid"></div>
+      <div class="hero-glow glow-1"></div>
+      <div class="hero-glow glow-2"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        <span>Available for Internships & Opportunities</span>
+      </div>
+      <h1 class="hero-title">
+        Hi, I'm <span class="gradient-text">Prisca M</span>
+      </h1>
+      <div class="hero-subtitle">
+        <span class="static-text">I'm a </span>
+        <span class="typed-text" id="typedText"></span>
+        <span class="cursor">|</span>
+      </div>
+      <p class="hero-desc">
+        3rd Year CSE Student at National Engineering College, passionate about <strong>Cybersecurity</strong>,
+        <strong>Web Development</strong>, and building impactful software solutions.
+      </p>
+      <div class="hero-buttons">
+        <a href="projects.html" class="btn btn-primary">
+          <i class="fas fa-code"></i> View Projects
+        </a>
+        <a href="contact.html" class="btn btn-outline">
+          <i class="fas fa-paper-plane"></i> Get In Touch
+        </a>
+      </div>
+      <div class="hero-socials">
+        <a href="https://github.com/Priss16" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="http://linkedin.com/in/prisca-m-288650367" target="_blank" aria-label="LinkedIn"><i
+            class="fab fa-linkedin"></i></a>
+        <a href="mailto:priska000001@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="code-card glass-card">
+        <div class="code-header">
+          <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+          <span class="file-name">prisca.py</span>
+        </div>
+        <pre class="code-body"><code><span class="kw">class</span> <span class="cl">Prisca</span>:
+  <span class="fn">def</span> <span class="mt">__init__</span>(self):
+    self.name = <span class="st">"Prisca M"</span>
+    self.role = <span class="st">"CSE Student"</span>
+    self.passion = [
+      <span class="st">"Cybersecurity"</span>,
+      <span class="st">"Web Dev"</span>,
+      <span class="st">"Problem Solving"</span>
+    ]
+    self.status = <span class="st">"Interning @ Doozy"</span>
+
+  <span class="fn">def</span> <span class="mt">greet</span>(self):
+    <span class="kw">return</span> <span class="st">"Let's build something!"</span></code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUICK OVERVIEW SECTION -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text" data-aos="fade-right">
+          <span class="section-tag">Welcome</span>
+          <h2 class="section-title" style="margin-bottom: 20px;">Developing Secure &amp; <span
+              class="gradient-text">Scalable Web Apps</span></h2>
+          <p>
+            I operate at the intersection of application security and modern web engineering. As a B.E. Computer Science
+            student, I specialize in identifying system vulnerabilities while developing high-fidelity RESTful services.
+          </p>
+          <p>
+            Currently, I am working on live software integration projects during my internship at Doozy Info Software
+            Solutions.
+          </p>
+          <a href="about.html" class="btn btn-outline mt-1">
+            <i class="fas fa-arrow-right"></i> Read Full Bio &amp; Journey
+          </a>
+        </div>
+        <div class="about-info" data-aos="fade-left">
+          <div class="glass-card" style="padding: 32px; border-left: 4px solid var(--accent);">
+            <div style="font-size: 2.5rem; color: var(--accent); margin-bottom: 16px;"><i class="fas fa-trophy"></i>
+            </div>
+            <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 8px;">NASA Space Apps Local Winner</h3>
+            <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 16px;">
+              Honored as a Local Winner in the 2025 NASA Space Apps Challenge, creating technical solutions addressing
+              real-world astronomical challenges under timed hackathon constraints.
+            </p>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <span class="badge elite"
+                style="background: rgba(6,182,212,0.15); color: var(--accent); border: 1px solid rgba(6,182,212,0.3);">Hackathon
+                Winner</span>
+              <span class="badge completed"
+                style="background: rgba(16,185,129,0.15); color: var(--accent2); border: 1px solid rgba(16,185,129,0.3);">NASA
+                Space Apps</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COUNTER SUMMARY STATS -->
+  <section class="section">
+    <div class="container">
+      <div class="about-stats" style="grid-template-columns: repeat(4, 1fr);">
+        <div class="stat-card glass-card" data-aos="fade-up" data-aos-delay="100">
+          <span class="stat-num">1000+</span>
+          <span class="stat-label">Coding Problems Solved</span>
+        </div>
+        <div class="stat-card glass-card" data-aos="fade-up" data-aos-delay="150">
+          <span class="stat-num">895</span>
+          <span class="stat-label">Platform Medals Earned</span>
+        </div>
+        <div class="stat-card glass-card" data-aos="fade-up" data-aos-delay="200">
+          <span class="stat-num">3+</span>
+          <span class="stat-label">Full Stack Projects</span>
+        </div>
+        <div class="stat-card glass-card" data-aos="fade-up" data-aos-delay="250">
+          <span class="stat-num">5+</span>
+          <span class="stat-label">NPTEL IIT Certifications</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <span class="nav-logo">Prisca<span>.</span></span>
+          <p>CSE Student | Cybersecurity Enthusiast | Web Developer</p>
+        </div>
+        <div class="footer-links">
+          <a href="about.html">About</a>
+          <a href="projects.html">Projects</a>
+          <a href="experience.html">Experience</a>
+          <a href="achievements.html">Achievements</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div class="footer-socials">
+          <a href="https://github.com/Priss16" target="_blank"><i class="fab fa-github"></i></a>
+          <a href="http://linkedin.com/in/prisca-m-288650367" target="_blank"><i class="fab fa-linkedin"></i></a>
+          <a href="mailto:priska000001@gmail.com"><i class="fas fa-envelope"></i></a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>Designed & Built with <i class="fas fa-heart" style="color:var(--accent)"></i> by <strong>Prisca M</strong>
+          &copy; 2025</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BACK TO TOP -->
+  <button class="back-top" id="backTop" aria-label="Back to top">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <!-- AOS JS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>

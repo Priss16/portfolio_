@@ -1,0 +1,1712 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Achievements and Certifications of Prisca M — NASA Space Apps Winner, NPTEL Elite, Infosys. Solve the cipher to unlock." />
+  <title>Achievements & Certs | Prisca M</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Fira+Code:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <style>
+    /* =====================================================
+       GLOBAL OVERRIDES & TOKENS
+       ===================================================== */
+    :root {
+      --gold:    #f59e0b;
+      --gold-lt: #fcd34d;
+      --green:   #10b981;
+      --red:     #ef4444;
+      --purple:  #7c3aed;
+      --cyan:    #06b6d4;
+    }
+
+    /* =====================================================
+       CTF GATE — FULL SCREEN CIPHER LOCK
+       ===================================================== */
+    #ctfGate {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #050508;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-y: auto;
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    #matrixCanvas {
+      position: fixed;
+      inset: 0;
+      opacity: 0.15;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .gate-wrap {
+      position: relative;
+      z-index: 2;
+      max-width: 680px;
+      width: 100%;
+      margin: auto;
+    }
+
+    .gate-header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .gate-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      color: var(--cyan);
+      background: rgba(6,182,212,0.08);
+      border: 1px solid rgba(6,182,212,0.25);
+      padding: 5px 14px;
+      border-radius: 50px;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+
+    .gate-title {
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      font-weight: 700;
+      background: linear-gradient(135deg, #a78bfa 0%, #06b6d4 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 10px;
+    }
+
+    .gate-sub {
+      font-size: 0.9rem;
+      color: var(--text-muted, #64748b);
+      line-height: 1.6;
+    }
+
+    /* ── Cipher Challenge Card ── */
+    .cipher-card {
+      background: rgba(10, 10, 20, 0.92);
+      border: 1px solid rgba(124,58,237,0.35);
+      border-radius: 20px;
+      padding: 32px 28px;
+      box-shadow: 0 0 60px rgba(124,58,237,0.18), 0 0 120px rgba(6,182,212,0.06);
+      animation: cardGlow 3.5s ease-in-out infinite alternate;
+    }
+    @keyframes cardGlow {
+      from { box-shadow: 0 0 40px rgba(124,58,237,0.15), 0 0 80px rgba(6,182,212,0.05); }
+      to   { box-shadow: 0 0 80px rgba(124,58,237,0.35), 0 0 150px rgba(6,182,212,0.12); }
+    }
+
+    /* ── Cipher Wheel Visual ── */
+    .cipher-visual {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .cipher-wheel-wrap {
+      flex-shrink: 0;
+      text-align: center;
+    }
+
+    .cipher-wheel-wrap canvas {
+      display: block;
+      margin: 0 auto 8px;
+      filter: drop-shadow(0 0 12px rgba(124,58,237,0.5));
+    }
+
+    .wheel-label {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.68rem;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .cipher-info {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .cipher-rule-title {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.72rem;
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 10px;
+    }
+
+    .cipher-rules {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 16px;
+    }
+    .cipher-rules li {
+      font-size: 0.82rem;
+      color: #94a3b8;
+      padding: 4px 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .cipher-rules li::before {
+      content: '›';
+      color: var(--purple);
+      font-size: 1rem;
+    }
+
+    /* shift table */
+    .shift-table {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      margin-top: 10px;
+    }
+    .shift-cell {
+      background: rgba(124,58,237,0.08);
+      border: 1px solid rgba(124,58,237,0.2);
+      border-radius: 5px;
+      padding: 5px 3px;
+      text-align: center;
+    }
+    .shift-cell .plain {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.65rem;
+      color: #64748b;
+    }
+    .shift-cell .cipher-ch {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--cyan);
+    }
+
+    /* ── Encoded Message Display ── */
+    .encoded-panel {
+      background: rgba(5,5,8,0.9);
+      border: 1px solid rgba(6,182,212,0.25);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      font-family: 'Fira Code', monospace;
+    }
+
+    .encoded-tag {
+      font-size: 0.68rem;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 8px;
+    }
+
+    .encoded-text {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      color: var(--cyan);
+      margin-bottom: 12px;
+      text-shadow: 0 0 20px rgba(6,182,212,0.4);
+    }
+
+    .encoded-chars {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .char-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .char-cipher {
+      width: 38px;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(124,58,237,0.12);
+      border: 1px solid rgba(124,58,237,0.3);
+      border-radius: 7px;
+      font-family: 'Fira Code', monospace;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--cyan);
+      transition: all 0.3s;
+    }
+    .char-box.revealed .char-cipher {
+      background: rgba(16,185,129,0.12);
+      border-color: #10b981;
+      color: #10b981;
+    }
+    .char-arrow {
+      font-size: 0.55rem;
+      color: #334155;
+    }
+    .char-plain {
+      width: 38px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.8rem;
+      color: #334155;
+      border-bottom: 1px dashed #1e293b;
+      transition: all 0.3s;
+    }
+    .char-box.revealed .char-plain {
+      color: #10b981;
+      border-bottom-color: #10b981;
+    }
+
+    .hint-strip {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .hint-chip {
+      font-size: 0.7rem;
+      background: rgba(6,182,212,0.06);
+      border: 1px solid rgba(6,182,212,0.2);
+      color: #67e8f9;
+      padding: 3px 10px;
+      border-radius: 50px;
+      font-family: 'Fira Code', monospace;
+    }
+
+    /* ── Input Row ── */
+    .ctf-input-section {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ctf-input-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      background: rgba(5,5,8,0.8);
+      border: 1px solid rgba(124,58,237,0.3);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-family: 'Fira Code', monospace;
+      transition: border-color 0.3s;
+    }
+    .ctf-input-row:focus-within { border-color: var(--purple); }
+
+    .ctf-prompt { color: var(--cyan); font-size: 0.82rem; white-space: nowrap; }
+
+    .ctf-answer-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #10b981;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.95rem;
+      letter-spacing: 0.1em;
+    }
+    .ctf-answer-input::placeholder { color: #1e293b; }
+
+    .ctf-submit-btn {
+      background: linear-gradient(135deg, var(--purple), var(--cyan));
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 9px 20px;
+      cursor: pointer;
+      transition: opacity 0.25s, transform 0.2s;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .ctf-submit-btn:hover  { opacity: 0.88; transform: translateY(-1px); }
+    .ctf-submit-btn:active { transform: scale(0.97); }
+    .ctf-submit-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+    .ctf-result {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.85rem;
+      font-weight: 600;
+      min-height: 22px;
+      transition: opacity 0.3s;
+      padding: 0 4px;
+    }
+
+    /* Attempt dots */
+    .attempts-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .attempts-text { font-size: 0.7rem; color: #334155; font-family: 'Fira Code', monospace; }
+    .attempts-dots { display: flex; gap: 6px; }
+    .attempt-dot {
+      width: 9px; height: 9px;
+      border-radius: 50%;
+      background: #1e293b;
+      border: 1px solid #334155;
+      transition: all 0.3s;
+    }
+    .attempt-dot.used    { background: var(--red);   border-color: var(--red); }
+    .attempt-dot.correct { background: var(--green); border-color: var(--green); box-shadow: 0 0 8px var(--green); }
+
+    /* =====================================================
+       ACCESS GRANTED ANIMATION
+       ===================================================== */
+    #accessGranted {
+      position: fixed;
+      inset: 0;
+      z-index: 10001;
+      background: rgba(5,5,8,0.97);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s;
+      font-family: 'Fira Code', monospace;
+    }
+    #accessGranted.active { opacity: 1; pointer-events: all; }
+
+    .access-icon {
+      font-size: 3.5rem;
+      color: var(--green);
+      margin-bottom: 24px;
+      animation: accessPop 0.5s cubic-bezier(0.34,1.56,0.64,1) forwards;
+    }
+    @keyframes accessPop {
+      from { transform: scale(0) rotate(-20deg); opacity: 0; }
+      to   { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    .access-lines { list-style: none; padding: 0; margin: 0 0 28px; text-align: left; }
+    .access-lines li {
+      font-size: 0.9rem;
+      color: var(--green);
+      padding: 4px 0;
+      opacity: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: fadeInLine 0.45s ease forwards;
+    }
+    .access-lines li:nth-child(1) { animation-delay: 0.4s; }
+    .access-lines li:nth-child(2) { animation-delay: 0.85s; }
+    .access-lines li:nth-child(3) { animation-delay: 1.3s; }
+    .access-lines li:nth-child(4) { animation-delay: 1.75s; color: #a78bfa; font-weight: 700; font-size: 1rem; }
+    @keyframes fadeInLine {
+      from { opacity:0; transform:translateX(-20px); }
+      to   { opacity:1; transform:translateX(0); }
+    }
+
+    /* Particle burst */
+    #particleCanvas {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    /* =====================================================
+       GATED CONTENT
+       ===================================================== */
+    #gatedContent {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+    #gatedContent.unlocked { opacity: 1; transform: translateY(0); }
+
+    /* Unlocked badge */
+    .unlocked-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.72rem;
+      background: rgba(16,185,129,0.1);
+      border: 1px solid rgba(16,185,129,0.3);
+      color: var(--green);
+      padding: 4px 12px;
+      border-radius: 50px;
+      margin-left: 10px;
+      vertical-align: middle;
+      animation: unlockBadgePop 0.6s ease forwards;
+    }
+    @keyframes unlockBadgePop {
+      from { transform: scale(0.6); opacity: 0; }
+      to   { transform: scale(1); opacity: 1; }
+    }
+
+    /* =====================================================
+       HALL OF FAME — NASA HERO CARD
+       ===================================================== */
+    .hof-hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(245,158,11,0.08) 0%, rgba(124,58,237,0.1) 50%, rgba(6,182,212,0.08) 100%);
+      border: 1px solid rgba(245,158,11,0.35);
+      padding: 40px 36px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 32px;
+      align-items: center;
+      box-shadow: 0 0 60px rgba(245,158,11,0.12), 0 0 120px rgba(124,58,237,0.1);
+      margin-bottom: 40px;
+      animation: hofGlow 4s ease-in-out infinite alternate;
+    }
+    @keyframes hofGlow {
+      from { box-shadow: 0 0 40px rgba(245,158,11,0.1), 0 0 80px rgba(124,58,237,0.08); }
+      to   { box-shadow: 0 0 80px rgba(245,158,11,0.25), 0 0 160px rgba(124,58,237,0.15); }
+    }
+
+    /* Hexagon grid background pattern */
+    .hof-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='52' viewBox='0 0 60 52'%3E%3Cpolygon points='30,2 58,16 58,36 30,50 2,36 2,16' fill='none' stroke='rgba(245,158,11,0.06)' stroke-width='1'/%3E%3C/svg%3E");
+      background-size: 60px 52px;
+      opacity: 0.6;
+    }
+
+    .hof-trophy {
+      position: relative;
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, rgba(252,211,77,0.3), rgba(245,158,11,0.1));
+      border: 2px solid rgba(245,158,11,0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.8rem;
+      flex-shrink: 0;
+      animation: trophySpin 8s linear infinite;
+      box-shadow: 0 0 30px rgba(245,158,11,0.3), inset 0 0 20px rgba(245,158,11,0.1);
+    }
+    @keyframes trophySpin {
+      0%   { box-shadow: 0 0 25px rgba(245,158,11,0.2), inset 0 0 15px rgba(245,158,11,0.08); }
+      50%  { box-shadow: 0 0 50px rgba(245,158,11,0.5), inset 0 0 30px rgba(245,158,11,0.2); }
+      100% { box-shadow: 0 0 25px rgba(245,158,11,0.2), inset 0 0 15px rgba(245,158,11,0.08); }
+    }
+
+    .hof-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.7rem;
+      background: rgba(245,158,11,0.12);
+      border: 1px solid rgba(245,158,11,0.4);
+      color: var(--gold);
+      padding: 4px 12px;
+      border-radius: 50px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 10px;
+    }
+
+    .hof-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      background: linear-gradient(90deg, var(--gold-lt), #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hof-desc { font-size: 0.88rem; color: #94a3b8; line-height: 1.65; }
+
+    .hof-stats {
+      display: flex;
+      gap: 20px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+    .hof-stat {
+      text-align: center;
+    }
+    .hof-stat .val {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--gold);
+      font-family: 'Fira Code', monospace;
+    }
+    .hof-stat .lbl {
+      font-size: 0.7rem;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    @media (max-width: 580px) {
+      .hof-hero { grid-template-columns: 1fr; text-align: center; padding: 28px 20px; }
+      .hof-trophy { margin: 0 auto; }
+      .hof-stats { justify-content: center; }
+    }
+
+    /* =====================================================
+       ACHIEVEMENTS TIMELINE
+       ===================================================== */
+    .timeline {
+      position: relative;
+      padding-left: 40px;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 13px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--purple), var(--cyan), transparent);
+      border-radius: 2px;
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 32px;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -34px;
+      top: 14px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      border: 2px solid;
+      background: #050508;
+      transition: transform 0.3s;
+    }
+    .timeline-item:hover .timeline-dot { transform: scale(1.25); }
+
+    .timeline-dot.gold   { color: var(--gold);   border-color: var(--gold);   box-shadow: 0 0 12px rgba(245,158,11,0.4); }
+    .timeline-dot.purple { color: #a78bfa;        border-color: #a78bfa;        box-shadow: 0 0 12px rgba(124,58,237,0.4); }
+    .timeline-dot.cyan   { color: var(--cyan);   border-color: var(--cyan);   box-shadow: 0 0 12px rgba(6,182,212,0.4); }
+
+    .timeline-card {
+      background: rgba(15,15,28,0.7);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 16px;
+      padding: 20px 22px;
+      transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+      cursor: default;
+    }
+    .timeline-card:hover {
+      border-color: rgba(124,58,237,0.4);
+      transform: translateX(6px);
+      box-shadow: -4px 0 20px rgba(124,58,237,0.1);
+    }
+
+    .timeline-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .tl-title { font-size: 1rem; font-weight: 600; }
+    .tl-badge {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.7rem;
+      padding: 3px 10px;
+      border-radius: 50px;
+      white-space: nowrap;
+    }
+    .tl-badge.winner     { background: rgba(245,158,11,0.12); border: 1px solid rgba(245,158,11,0.4); color: var(--gold); }
+    .tl-badge.medals     { background: rgba(124,58,237,0.12); border: 1px solid rgba(124,58,237,0.4); color: #a78bfa; }
+    .tl-badge.participant{ background: rgba(6,182,212,0.08);  border: 1px solid rgba(6,182,212,0.3);  color: var(--cyan); }
+    .tl-desc { font-size: 0.84rem; color: #94a3b8; line-height: 1.6; }
+
+    /* =====================================================
+       CERTIFICATIONS — 3D FLIP CARDS
+       ===================================================== */
+    .certs-masonry {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 24px;
+    }
+
+    .flip-card {
+      height: 240px;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+    .flip-card:hover .flip-inner { transform: rotateY(180deg); }
+
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.23,1,0.32,1);
+    }
+
+    .flip-front, .flip-back {
+      position: absolute;
+      inset: 0;
+      border-radius: 18px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      padding: 24px;
+    }
+
+    .flip-front {
+      background: rgba(12,12,24,0.85);
+      border: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.3s;
+    }
+    .flip-card:hover .flip-front { border-color: rgba(124,58,237,0.35); }
+
+    .flip-back {
+      background: linear-gradient(135deg, rgba(12,12,24,0.95), rgba(20,10,40,0.95));
+      border: 1px solid rgba(124,58,237,0.4);
+      transform: rotateY(180deg);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+    }
+
+    .cert-front-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .cert-icon-ring {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+      border: 2px solid;
+    }
+    .cert-icon-ring.nptel   { border-color: rgba(6,182,212,0.5);  color: var(--cyan);  background: rgba(6,182,212,0.08); }
+    .cert-icon-ring.infosys { border-color: rgba(124,58,237,0.5); color: #a78bfa;       background: rgba(124,58,237,0.08); }
+
+    .cert-front-meta {}
+    .cert-provider-tag {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #64748b;
+      margin-bottom: 4px;
+    }
+    .cert-name { font-size: 0.95rem; font-weight: 600; line-height: 1.3; }
+
+    /* Score arc */
+    .score-arc-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .score-arc-svg { display: block; }
+    .arc-bg    { fill: none; stroke: rgba(255,255,255,0.05); stroke-width: 5; }
+    .arc-fill  { fill: none; stroke-width: 5; stroke-linecap: round; transition: stroke-dashoffset 1.5s cubic-bezier(0.4,0,0.2,1); }
+    .arc-text  { font-family: 'Fira Code', monospace; font-weight: 700; }
+    .arc-label { font-family: 'Fira Code', monospace; fill: #64748b; }
+
+    .cert-badges-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .badge-pill {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.65rem;
+      padding: 2px 9px;
+      border-radius: 50px;
+    }
+    .badge-pill.elite     { background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.35); color: var(--gold); }
+    .badge-pill.silver    { background: rgba(148,163,184,0.1); border: 1px solid rgba(148,163,184,0.3); color: #94a3b8; }
+    .badge-pill.completed { background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.3); color: var(--green); }
+
+    /* flip back */
+    .flip-back-icon { font-size: 2rem; }
+    .flip-back-check { font-size: 0.8rem; font-family: 'Fira Code', monospace; }
+    .flip-back-hash {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.65rem;
+      color: #334155;
+      word-break: break-all;
+      padding: 0 8px;
+    }
+    .flip-back-valid {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.75rem;
+      color: var(--green);
+      background: rgba(16,185,129,0.1);
+      border: 1px solid rgba(16,185,129,0.25);
+      padding: 5px 14px;
+      border-radius: 50px;
+    }
+
+    /* ── Hover hint ── */
+    .flip-hint {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.65rem;
+      color: #334155;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* =====================================================
+       STATS BAR
+       ===================================================== */
+    .stats-banner {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 16px;
+      margin-bottom: 56px;
+    }
+    .stat-tile {
+      background: rgba(12,12,24,0.7);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .stat-tile:hover { border-color: rgba(124,58,237,0.4); transform: translateY(-4px); }
+    .stat-tile .num {
+      font-size: 2rem;
+      font-weight: 700;
+      font-family: 'Fira Code', monospace;
+      background: linear-gradient(135deg, #a78bfa, var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .stat-tile .lbl { font-size: 0.78rem; color: #64748b; margin-top: 4px; }
+
+    /* =====================================================
+       RESPONSIVE
+       ===================================================== */
+    @media (max-width: 500px) {
+      .cipher-card { padding: 22px 16px; }
+      .cipher-visual { flex-direction: column; }
+      .encoded-text { font-size: 1rem; letter-spacing: 0.15em; }
+      .encoded-chars { gap: 5px; }
+      .char-cipher, .char-plain { width: 30px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MATRIX CANVAS -->
+  <canvas id="matrixCanvas"></canvas>
+
+  <!-- ====================================================
+       CTF GATE
+       ==================================================== -->
+  <div id="ctfGate">
+    <div class="gate-wrap">
+      <!-- Header -->
+      <div class="gate-header" data-aos="fade-down">
+        <div class="gate-badge"><i class="fas fa-shield-halved"></i> Security Checkpoint Active</div>
+        <h1 class="gate-title">Achievements Vault 🔒</h1>
+        <p class="gate-sub">Decrypt the Caesar Cipher below to unlock my achievements &amp; certifications.<br>
+          <small style="color:#334155;">Shift every letter back by <strong style="color:#a78bfa;">7</strong> positions in the alphabet.</small>
+        </p>
+      </div>
+
+      <!-- Cipher Challenge Card -->
+      <div class="cipher-card">
+
+        <!-- Visual: Cipher Wheel + Rules -->
+        <div class="cipher-visual">
+          <!-- Cipher Wheel Canvas -->
+          <div class="cipher-wheel-wrap">
+            <canvas id="wheelCanvas" width="160" height="160"></canvas>
+            <div class="wheel-label">Shift = 7</div>
+          </div>
+
+          <!-- Rules & Shift Table -->
+          <div class="cipher-info">
+            <div class="cipher-rule-title">// HOW TO DECODE</div>
+            <ul class="cipher-rules">
+              <li>Each letter is shifted forward by 7</li>
+              <li>Reverse the shift: subtract 7 from each letter</li>
+              <li>Example: <span style="color:var(--cyan)">H</span> → <span style="color:#10b981">A</span> &nbsp;(H=8, 8−7=1=A)</li>
+              <li>Non-letters stay unchanged</li>
+            </ul>
+            <!-- Mini shift reference for first 7 letters -->
+            <div class="cipher-rule-title" style="margin-top:10px;">// REFERENCE TABLE (A→G)</div>
+            <div class="shift-table" id="shiftTable">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Encoded Message -->
+        <div class="encoded-panel">
+          <div class="encoded-tag">// ENCRYPTED CIPHERTEXT [Caesar/ROT-7]</div>
+          <div class="encoded-text" id="encodedDisplay">W Y Z J H</div>
+          <div class="encoded-chars" id="charBoxes">
+            <!-- Populated by JS -->
+          </div>
+          <div class="hint-strip">
+            <span class="hint-chip">🔑 Shift: -7</span>
+            <span class="hint-chip">📏 5 letters</span>
+            <span class="hint-chip">💡 It's a name</span>
+            <span class="hint-chip">🔡 Case-insensitive</span>
+          </div>
+        </div>
+
+        <!-- Input -->
+        <div class="ctf-input-section">
+          <div class="ctf-input-row">
+            <span class="ctf-prompt">guest@vault:~$ &nbsp;</span>
+            <input
+              type="text"
+              id="ctfInput"
+              class="ctf-answer-input"
+              placeholder="Enter decoded flag..."
+              autocomplete="off"
+              spellcheck="false"
+              maxlength="20"
+            />
+            <button class="ctf-submit-btn" id="ctfSubmitBtn">
+              <i class="fas fa-key"></i> Decode
+            </button>
+          </div>
+          <div class="ctf-result" id="ctfResult"></div>
+          <div class="attempts-row">
+            <span class="attempts-text" id="attemptsText">Attempts: 0 / 6</span>
+            <div class="attempts-dots" id="attemptDots">
+              <div class="attempt-dot" id="dot0"></div>
+              <div class="attempt-dot" id="dot1"></div>
+              <div class="attempt-dot" id="dot2"></div>
+              <div class="attempt-dot" id="dot3"></div>
+              <div class="attempt-dot" id="dot4"></div>
+              <div class="attempt-dot" id="dot5"></div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /cipher-card -->
+
+      <p style="text-align:center; margin-top:16px; font-size:0.72rem; color:#1e293b; font-family:'Fira Code',monospace;">
+        [ All entries are logged. Flag is case-insensitive. ]
+      </p>
+    </div>
+  </div>
+
+  <!-- ACCESS GRANTED OVERLAY -->
+  <div id="accessGranted">
+    <canvas id="particleCanvas"></canvas>
+    <div class="access-icon"><i class="fas fa-unlock-alt"></i></div>
+    <ul class="access-lines">
+      <li><i class="fas fa-check" style="color:var(--green)"></i> Decryption key verified...</li>
+      <li><i class="fas fa-check" style="color:var(--green)"></i> Caesar cipher solved (Shift −7).</li>
+      <li><i class="fas fa-check" style="color:var(--green)"></i> Identity confirmed: PRISCA M</li>
+      <li><i class="fas fa-trophy" style="color:var(--gold)"></i> ACCESS GRANTED — Vault Unlocked! 🏆</li>
+    </ul>
+  </div>
+
+  <!-- SCROLL PROGRESS BAR -->
+  <div id="scrollProgress"></div>
+
+  <!-- LOADING SCREEN -->
+  <div id="loader">
+    <div class="loader-inner">
+      <div class="loader-ring"></div>
+      <span class="loader-text">PM</span>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="nav-logo">Prisca<span>.</span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="about.html" class="nav-link">About</a></li>
+      <li><a href="projects.html" class="nav-link">Projects</a></li>
+      <li><a href="experience.html" class="nav-link">Experience</a></li>
+      <li><a href="achievements.html" class="nav-link active">Achievements</a></li>
+      <li><a href="contact.html" class="nav-link">Contact</a></li>
+    </ul>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+      <i class="fas fa-moon" id="themeIcon"></i>
+    </button>
+  </nav>
+
+  <!-- ====================================================
+       GATED CONTENT
+       ==================================================== -->
+  <div id="gatedContent">
+
+    <!-- PAGE HEADER -->
+    <section class="section" style="padding-top: 130px; padding-bottom: 32px;">
+      <div class="container">
+        <div class="section-header" data-aos="fade-up" style="margin-bottom: 0;">
+          <span class="section-tag">Academic Honors</span>
+          <h2 class="section-title">
+            Achievements &amp; <span class="gradient-text">Certifications</span>
+            <span class="unlocked-badge"><i class="fas fa-unlock-alt"></i> VAULT UNLOCKED</span>
+          </h2>
+          <p style="max-width: 620px; margin: 14px auto 0; color: var(--text-muted);">
+            Competitive medals, hackathon wins, and professional certifications — all earned through persistence and curiosity.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS BANNER -->
+    <section class="section" style="padding-top:0; padding-bottom: 0;">
+      <div class="container">
+        <div class="stats-banner" data-aos="fade-up">
+          <div class="stat-tile">
+            <div class="num" data-target="895">0</div>
+            <div class="lbl">SkillRack Medals</div>
+          </div>
+          <div class="stat-tile">
+            <div class="num" data-target="7">0</div>
+            <div class="lbl">Certifications</div>
+          </div>
+          <div class="stat-tile">
+            <div class="num" data-target="5">0</div>
+            <div class="lbl">Events & Hackathons</div>
+          </div>
+          <div class="stat-tile">
+            <div class="num" data-target="1">0</div>
+            <div class="lbl">Hackathon Win 🏆</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HALL OF FAME — NASA WIN -->
+    <section class="section" style="padding-top: 48px; padding-bottom: 0;">
+      <div class="container">
+        <div data-aos="fade-up">
+          <div class="hof-hero">
+            <div class="hof-trophy">🏆</div>
+            <div>
+              <div class="hof-badge"><i class="fas fa-star"></i> Hall of Fame — Local Winner</div>
+              <h3 class="hof-title">NASA Space Apps Challenge 2025</h3>
+              <p class="hof-desc">
+                Recognized as a <strong style="color:var(--gold)">Local Winner</strong> at the prestigious NASA Space Apps Challenge 2025 — one of the world's largest global hackathons organized by NASA. Built an innovative solution tackling real-world space and earth science challenges in a competitive 48-hour sprint.
+              </p>
+              <div class="hof-stats">
+                <div class="hof-stat">
+                  <div class="val">48h</div><div class="lbl">Sprint</div>
+                </div>
+                <div class="hof-stat">
+                  <div class="val">~57K</div><div class="lbl">Participants</div>
+                </div>
+                <div class="hof-stat">
+                  <div class="val">150+</div><div class="lbl">Countries</div>
+                </div>
+                <div class="hof-stat">
+                  <div class="val">🌍</div><div class="lbl">NASA</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACHIEVEMENTS TIMELINE -->
+    <section class="section" id="achievements">
+      <div class="container">
+        <div class="section-header" data-aos="fade-up">
+          <span class="section-tag">Milestones &amp; Recognition</span>
+          <h2 class="section-title">Achievement <span class="gradient-text">Timeline</span></h2>
+        </div>
+
+        <div class="timeline" data-aos="fade-up">
+
+          <div class="timeline-item">
+            <div class="timeline-dot gold"><i class="fas fa-medal"></i></div>
+            <div class="timeline-card">
+              <div class="timeline-card-top">
+                <span class="tl-title">895+ Medals on SkillRack</span>
+                <span class="tl-badge medals">🥇 895 Medals</span>
+              </div>
+              <p class="tl-desc">Earned 895+ medals on SkillRack through consistent competitive programming — solving 1000+ problems spanning algorithms, data structures, and logical reasoning challenges.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot purple"><i class="fas fa-robot"></i></div>
+            <div class="timeline-card">
+              <div class="timeline-card-top">
+                <span class="tl-title">Hackerz'26 — Build A Bot</span>
+                <span class="tl-badge participant">Participant</span>
+              </div>
+              <p class="tl-desc">Participated in "Build A Bot" at Hackerz'26 Symposium, Chennai Institute of Technology — demonstrating robotics, automation concepts and collaborative engineering.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot cyan"><i class="fas fa-microchip"></i></div>
+            <div class="timeline-card">
+              <div class="timeline-card-top">
+                <span class="tl-title">IEEE Event — PSG College</span>
+                <span class="tl-badge participant">Participant</span>
+              </div>
+              <p class="tl-desc">Participated in the IEEE-organized event at PSG College of Technology, gaining exposure to cutting-edge technical advancements and cross-institutional networking.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot purple"><i class="fas fa-keyboard"></i></div>
+            <div class="timeline-card">
+              <div class="timeline-card-top">
+                <span class="tl-title">CODE JAM — Kalasalingam University</span>
+                <span class="tl-badge participant">Participant</span>
+              </div>
+              <p class="tl-desc">Competed in CODE JAM at Kalasalingam University — showcasing problem-solving and competitive programming skills under timed constraints.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS 3D FLIP CARDS -->
+    <section class="section section-alt" id="certifications">
+      <div class="container">
+        <div class="section-header" data-aos="fade-up">
+          <span class="section-tag">Interactive Credentials</span>
+          <h2 class="section-title">Technical <span class="gradient-text">Certifications</span></h2>
+          <p style="font-size:0.88rem; color:var(--text-muted); margin-top:8px;">
+            <i class="fas fa-hand-pointer" style="color:var(--cyan)"></i>
+            Hover any card to verify the credential signature.
+          </p>
+        </div>
+
+        <div class="certs-masonry">
+
+          <!-- NPTEL: IIoT -->
+          <div class="flip-card" data-aos="fade-up" data-aos-delay="50">
+            <div class="flip-inner">
+              <div class="flip-front">
+                <div class="cert-front-top">
+                  <div class="cert-icon-ring nptel"><i class="fas fa-industry"></i></div>
+                  <div class="cert-front-meta">
+                    <div class="cert-provider-tag">NPTEL — IIT</div>
+                    <div class="cert-name">Industrial Internet of Things (IIoT 4.0)</div>
+                  </div>
+                </div>
+                <div class="score-arc-wrap">
+                  <svg class="score-arc-svg" width="72" height="72" viewBox="0 0 72 72">
+                    <circle class="arc-bg"   cx="36" cy="36" r="30"/>
+                    <circle class="arc-fill" cx="36" cy="36" r="30"
+                      stroke="#06b6d4"
+                      stroke-dasharray="188.5"
+                      stroke-dashoffset="188.5"
+                      data-score="82"
+                      style="transform:rotate(-90deg);transform-origin:center"/>
+                    <text x="36" y="38" text-anchor="middle" class="arc-text" fill="#06b6d4" font-size="13">82%</text>
+                    <text x="36" y="50" text-anchor="middle" class="arc-label" font-size="7">Score</text>
+                  </svg>
+                  <div>
+                    <div class="cert-badges-row">
+                      <span class="badge-pill elite">Elite</span>
+                      <span class="badge-pill silver">Silver</span>
+                    </div>
+                    <div class="flip-hint" style="margin-top:8px;"><i class="fas fa-sync-alt"></i> Hover to verify</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flip-back">
+                <div class="flip-back-icon" style="color:var(--cyan)"><i class="fas fa-industry"></i></div>
+                <div class="flip-back-check" style="color:#94a3b8">Verifying certificate...</div>
+                <div class="flip-back-hash">SHA: a3f...c71d<br>NPTEL/2024/IIoT</div>
+                <div class="flip-back-valid"><i class="fas fa-shield-check"></i> SIGNATURE VALID</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- NPTEL: Technical English -->
+          <div class="flip-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="flip-inner">
+              <div class="flip-front">
+                <div class="cert-front-top">
+                  <div class="cert-icon-ring nptel"><i class="fas fa-book-open"></i></div>
+                  <div class="cert-front-meta">
+                    <div class="cert-provider-tag">NPTEL — IIT</div>
+                    <div class="cert-name">Technical English for Engineers</div>
+                  </div>
+                </div>
+                <div class="score-arc-wrap">
+                  <svg class="score-arc-svg" width="72" height="72" viewBox="0 0 72 72">
+                    <circle class="arc-bg"   cx="36" cy="36" r="30"/>
+                    <circle class="arc-fill" cx="36" cy="36" r="30"
+                      stroke="#a78bfa"
+                      stroke-dasharray="188.5"
+                      stroke-dashoffset="188.5"
+                      data-score="82"
+                      style="transform:rotate(-90deg);transform-origin:center"/>
+                    <text x="36" y="38" text-anchor="middle" class="arc-text" fill="#a78bfa" font-size="13">82%</text>
+                    <text x="36" y="50" text-anchor="middle" class="arc-label" font-size="7">Score</text>
+                  </svg>
+                  <div>
+                    <div class="cert-badges-row">
+                      <span class="badge-pill elite">Elite</span>
+                      <span class="badge-pill silver">Silver</span>
+                    </div>
+                    <div class="flip-hint" style="margin-top:8px;"><i class="fas fa-sync-alt"></i> Hover to verify</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flip-back">
+                <div class="flip-back-icon" style="color:#a78bfa"><i class="fas fa-book-open"></i></div>
+                <div class="flip-back-check" style="color:#94a3b8">Verifying certificate...</div>
+                <div class="flip-back-hash">SHA: b8e...44fa<br>NPTEL/2024/TechEng</div>
+                <div class="flip-back-valid"><i class="fas fa-shield-check"></i> SIGNATURE VALID</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- NPTEL: Joy of Computing -->
+          <div class="flip-card" data-aos="fade-up" data-aos-delay="150">
+            <div class="flip-inner">
+              <div class="flip-front">
+                <div class="cert-front-top">
+                  <div class="cert-icon-ring nptel"><i class="fas fa-laptop-code"></i></div>
+                  <div class="cert-front-meta">
+                    <div class="cert-provider-tag">NPTEL — IIT</div>
+                    <div class="cert-name">The Joy of Computing</div>
+                  </div>
+                </div>
+                <div class="score-arc-wrap">
+                  <svg class="score-arc-svg" width="72" height="72" viewBox="0 0 72 72">
+                    <circle class="arc-bg"   cx="36" cy="36" r="30"/>
+                    <circle class="arc-fill" cx="36" cy="36" r="30"
+                      stroke="#f59e0b"
+                      stroke-dasharray="188.5"
+                      stroke-dashoffset="188.5"
+                      data-score="68"
+                      style="transform:rotate(-90deg);transform-origin:center"/>
+                    <text x="36" y="38" text-anchor="middle" class="arc-text" fill="#f59e0b" font-size="13">68%</text>
+                    <text x="36" y="50" text-anchor="middle" class="arc-label" font-size="7">Score</text>
+                  </svg>
+                  <div>
+                    <div class="cert-badges-row">
+                      <span class="badge-pill elite">Elite</span>
+                    </div>
+                    <div class="flip-hint" style="margin-top:8px;"><i class="fas fa-sync-alt"></i> Hover to verify</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flip-back">
+                <div class="flip-back-icon" style="color:#f59e0b"><i class="fas fa-laptop-code"></i></div>
+                <div class="flip-back-check" style="color:#94a3b8">Verifying certificate...</div>
+                <div class="flip-back-hash">SHA: d2c...98bb<br>NPTEL/2024/JoyCom</div>
+                <div class="flip-back-valid"><i class="fas fa-shield-check"></i> SIGNATURE VALID</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- NPTEL: Cloud Computing -->
+          <div class="flip-card" data-aos="fade-up" data-aos-delay="200">
+            <div class="flip-inner">
+              <div class="flip-front">
+                <div class="cert-front-top">
+                  <div class="cert-icon-ring nptel"><i class="fas fa-cloud"></i></div>
+                  <div class="cert-front-meta">
+                    <div class="cert-provider-tag">NPTEL — IIT</div>
+                    <div class="cert-name">Cloud Computing</div>
+                  </div>
+                </div>
+                <div class="score-arc-wrap">
+                  <svg class="score-arc-svg" width="72" height="72" viewBox="0 0 72 72">
+                    <circle class="arc-bg"   cx="36" cy="36" r="30"/>
+                    <circle class="arc-fill" cx="36" cy="36" r="30"
+                      stroke="#10b981"
+                      stroke-dasharray="188.5"
+                      stroke-dashoffset="188.5"
+                      data-score="55"
+                      style="transform:rotate(-90deg);transform-origin:center"/>
+                    <text x="36" y="38" text-anchor="middle" class="arc-text" fill="#10b981" font-size="13">55%</text>
+                    <text x="36" y="50" text-anchor="middle" class="arc-label" font-size="7">Score</text>
+                  </svg>
+                  <div>
+                    <div class="cert-badges-row">
+                      <span class="badge-pill elite">Elite</span>
+                    </div>
+                    <div class="flip-hint" style="margin-top:8px;"><i class="fas fa-sync-alt"></i> Hover to verify</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flip-back">
+                <div class="flip-back-icon" style="color:#10b981"><i class="fas fa-cloud"></i></div>
+                <div class="flip-back-check" style="color:#94a3b8">Verifying certificate...</div>
+                <div class="flip-back-hash">SHA: f1a...27cc<br>NPTEL/2024/Cloud</div>
+                <div class="flip-back-valid"><i class="fas fa-shield-check"></i> SIGNATURE VALID</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- NPTEL: IoT -->
+          <div class="flip-card" data-aos="fade-up" data-aos-delay="250">
+            <div class="flip-inner">
+              <div class="flip-front">
+                <div class="cert-front-top">
+                  <div class="cert-icon-ring nptel"><i class="fas fa-microchip"></i></div>
+                  <div class="cert-front-meta">
+                    <div class="cert-provider-tag">NPTEL — IIT</div>
+                    <div class="cert-name">Internet of Things (IoT)</div>
+                  </div>
+                </div>
+                <div class="score-arc-wrap">
+                  <svg class="score-arc-svg" width="72" height="72" viewBox="0 0 72 72">
+                    <circle class="arc-bg"   cx="36" cy="36" r="30"/>
+                    <circle class="arc-fill" cx="36" cy="36" r="30"
+                      stroke="#06b6d4"
+                      stroke-dasharray="188.5"
+                      stroke-dashoffset="188.5"
+                      data-score="76"
+                      style="transform:rotate(-90deg);transform-origin:center"/>
+                    <text x="36" y="38" text-anchor="middle" class="arc-text" fill="#06b6d4" font-size="13">76%</text>
+                    <text x="36" y="50" text-anchor="middle" class="arc-label" font-size="7">Score</text>
+                  </svg>
+                  <div>
+                    <div class="cert-badges-row">
+                      <span class="badge-pill elite">Elite</span>
+                      <span class="badge-pill silver">Silver</span>
+                    </div>
+                    <div class="flip-hint" style="margin-top:8px;"><i class="fas fa-sync-alt"></i> Hover to verify</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flip-back">
+                <div class="flip-back-icon" style="color:var(--cyan)"><i class="fas fa-microchip"></i></div>
+                <div class="flip-back-check" style="color:#94a3b8">Verifying certificate...</div>
+                <div class="flip-back-hash">SHA: 9bc...e33a<br>NPTEL/2024/IoT</div>
+                <div class="flip-back-valid"><i class="fas fa-shield-check"></i> SIGNATURE VALID</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Infosys: Cybersecurity -->
+          <div class="flip-card" data-aos="fade-up" data-aos-delay="300">
+            <div class="flip-inner">
+              <div class="flip-front">
+                <div class="cert-front-top">
+                  <div class="cert-icon-ring infosys"><i class="fas fa-shield-alt"></i></div>
+                  <div class="cert-front-meta">
+                    <div class="cert-provider-tag">Infosys Springboard</div>
+                    <div class="cert-name">Introduction to Cybersecurity</div>
+                  </div>
+                </div>
+                <div style="margin-top:auto; padding-top:16px;">
+                  <div class="cert-badges-row">
+                    <span class="badge-pill completed">Completed</span>
+                  </div>
+                  <div class="flip-hint" style="margin-top:10px;"><i class="fas fa-sync-alt"></i> Hover to verify</div>
+                </div>
+              </div>
+              <div class="flip-back">
+                <div class="flip-back-icon" style="color:#a78bfa"><i class="fas fa-shield-alt"></i></div>
+                <div class="flip-back-check" style="color:#94a3b8">Verifying certificate...</div>
+                <div class="flip-back-hash">SHA: 7de...b120<br>Infosys/Cyber/2024</div>
+                <div class="flip-back-valid"><i class="fas fa-shield-check"></i> SIGNATURE VALID</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Infosys: HTML & CSS -->
+          <div class="flip-card" data-aos="fade-up" data-aos-delay="350">
+            <div class="flip-inner">
+              <div class="flip-front">
+                <div class="cert-front-top">
+                  <div class="cert-icon-ring infosys"><i class="fas fa-paint-brush"></i></div>
+                  <div class="cert-front-meta">
+                    <div class="cert-provider-tag">Infosys Springboard</div>
+                    <div class="cert-name">HTML &amp; CSS Fundamentals</div>
+                  </div>
+                </div>
+                <div style="margin-top:auto; padding-top:16px;">
+                  <div class="cert-badges-row">
+                    <span class="badge-pill completed">Completed</span>
+                  </div>
+                  <div class="flip-hint" style="margin-top:10px;"><i class="fas fa-sync-alt"></i> Hover to verify</div>
+                </div>
+              </div>
+              <div class="flip-back">
+                <div class="flip-back-icon" style="color:#a78bfa"><i class="fas fa-paint-brush"></i></div>
+                <div class="flip-back-check" style="color:#94a3b8">Verifying certificate...</div>
+                <div class="flip-back-hash">SHA: 4cf...09d7<br>Infosys/HTML/2024</div>
+                <div class="flip-back-valid"><i class="fas fa-shield-check"></i> SIGNATURE VALID</div>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /certs-masonry -->
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-brand">
+            <span class="nav-logo">Prisca<span>.</span></span>
+            <p>CSE Student | Cybersecurity Enthusiast | Web Developer</p>
+          </div>
+          <div class="footer-links">
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="experience.html">Experience</a>
+            <a href="achievements.html">Achievements</a>
+            <a href="contact.html">Contact</a>
+          </div>
+          <div class="footer-socials">
+            <a href="https://github.com/Priss16" target="_blank"><i class="fab fa-github"></i></a>
+            <a href="http://linkedin.com/in/prisca-m-288650367" target="_blank"><i class="fab fa-linkedin"></i></a>
+            <a href="mailto:priska000001@gmail.com"><i class="fas fa-envelope"></i></a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>Designed &amp; Built with <i class="fas fa-heart" style="color:var(--accent)"></i> by <strong>Prisca M</strong> &copy; 2025</p>
+        </div>
+      </div>
+    </footer>
+
+    <button class="back-top" id="backTop" aria-label="Back to top">
+      <i class="fas fa-arrow-up"></i>
+    </button>
+  </div><!-- /gatedContent -->
+
+  <!-- SCRIPTS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script src="js/main.js"></script>
+
+  <script>
+  /* =====================================================
+     MATRIX RAIN
+     ===================================================== */
+  (function(){
+    const c = document.getElementById('matrixCanvas');
+    const ctx = c.getContext('2d');
+    let W, H, drops;
+    const FS = 13;
+    const CHARS = '01アイウエカキPRISCA{}[]<>/\\=+';
+    function init(){
+      W = c.width  = window.innerWidth;
+      H = c.height = window.innerHeight;
+      drops = Array(Math.floor(W/FS)).fill(1);
+      ctx.font = FS + 'px "Fira Code", monospace';
+    }
+    function draw(){
+      ctx.fillStyle = 'rgba(5,5,8,0.045)';
+      ctx.fillRect(0,0,W,H);
+      ctx.fillStyle = '#06b6d4';
+      for(let i=0;i<drops.length;i++){
+        ctx.fillText(CHARS[Math.floor(Math.random()*CHARS.length)], i*FS, drops[i]*FS);
+        if(drops[i]*FS > H && Math.random()>0.975) drops[i]=0;
+        drops[i]++;
+      }
+    }
+    init();
+    window.addEventListener('resize', init);
+    setInterval(draw, 48);
+  })();
+
+  /* =====================================================
+     CAESAR CIPHER CONFIG
+     Cipher: PRISCA shifted +7 = WYPZJH
+     Decode: WYPZJH → PRISCA
+     ===================================================== */
+  // Caesar cipher shift +7: PRISCA → W Y P Z J H
+  // P→W  R→Y  I→P  S→Z  C→J  A→H
+  const SHIFT       = 7;
+  const CIPHERTEXT  = 'WYPZJH';
+  const FLAG        = 'PRISCA';
+  const MAX_TRIES   = 6;
+  let attempts      = 0;
+  let gateOpen      = false;
+
+  /* Build Shift Reference Table */
+  (function buildShiftTable(){
+    const tbl = document.getElementById('shiftTable');
+    if(!tbl) return;
+    const sample = ['A','B','C','D','E','F','G'];
+    sample.forEach(ch => {
+      const code = ch.charCodeAt(0) - 65;
+      const enc  = String.fromCharCode(((code + SHIFT) % 26) + 65);
+      tbl.innerHTML += `
+        <div class="shift-cell">
+          <div class="plain">${ch}</div>
+          <div class="cipher-ch">${enc}</div>
+        </div>`;
+    });
+  })();
+
+  /* Build Character Boxes */
+  (function buildCharBoxes(){
+    const wrap = document.getElementById('charBoxes');
+    if(!wrap) return;
+    CIPHERTEXT.split('').forEach(ch => {
+      wrap.innerHTML += `
+        <div class="char-box" data-cipher="${ch}">
+          <div class="char-cipher">${ch}</div>
+          <div class="char-arrow">↓</div>
+          <div class="char-plain">?</div>
+        </div>`;
+    });
+  })();
+
+  /* Draw Cipher Wheel */
+  (function drawWheel(){
+    const canvas = document.getElementById('wheelCanvas');
+    if(!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const cx=80, cy=80, R1=70, R2=52, R3=36;
+    ctx.clearRect(0,0,160,160);
+
+    // Outer ring (plain)
+    for(let i=0;i<26;i++){
+      const a = (i/26)*Math.PI*2 - Math.PI/2;
+      const x = cx + R1*Math.cos(a);
+      const y = cy + R1*Math.sin(a);
+      ctx.fillStyle = '#334155';
+      ctx.font = '8px "Fira Code",monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(String.fromCharCode(65+i), x, y);
+    }
+
+    // Inner ring (cipher shifted)
+    for(let i=0;i<26;i++){
+      const idx = (i - SHIFT + 26) % 26;
+      const a   = (i/26)*Math.PI*2 - Math.PI/2;
+      const x   = cx + R2*Math.cos(a);
+      const y   = cy + R2*Math.sin(a);
+      ctx.fillStyle = '#06b6d4';
+      ctx.font = '8px "Fira Code",monospace';
+      ctx.fillText(String.fromCharCode(65+i), x, y);
+    }
+
+    // Center label
+    ctx.fillStyle = '#475569';
+    ctx.font = '7px "Fira Code",monospace';
+    ctx.fillText('PLAIN', cx, cy-6);
+    ctx.fillStyle = '#06b6d4';
+    ctx.fillText('CIPHER', cx, cy+6);
+
+    // Separator circles
+    ctx.beginPath();
+    ctx.arc(cx,cy,R1-10,0,Math.PI*2);
+    ctx.strokeStyle = 'rgba(124,58,237,0.2)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(cx,cy,R2-10,0,Math.PI*2);
+    ctx.strokeStyle = 'rgba(6,182,212,0.2)';
+    ctx.stroke();
+  })();
+
+  /* CTF Logic */
+  const ctfInput  = document.getElementById('ctfInput');
+  const ctfSubmit = document.getElementById('ctfSubmitBtn');
+  const ctfResult = document.getElementById('ctfResult');
+  const attText   = document.getElementById('attemptsText');
+  const ctfGate   = document.getElementById('ctfGate');
+  const accessEl  = document.getElementById('accessGranted');
+  const gatedEl   = document.getElementById('gatedContent');
+
+  ctfInput.addEventListener('keydown', e => { if(e.key==='Enter') ctfSubmit.click(); });
+
+  // Live reveal char boxes as user types
+  ctfInput.addEventListener('input', () => {
+    const val = ctfInput.value.toUpperCase();
+    document.querySelectorAll('.char-box').forEach((box, i) => {
+      const expected = FLAG[i];
+      const typed    = val[i] || '';
+      const plain    = box.querySelector('.char-plain');
+      if(typed){
+        plain.textContent = typed;
+        box.classList.toggle('revealed', typed === expected);
+      } else {
+        plain.textContent = '?';
+        box.classList.remove('revealed');
+      }
+    });
+  });
+
+  ctfSubmit.addEventListener('click', () => {
+    if(gateOpen || attempts >= MAX_TRIES) return;
+    const val = ctfInput.value.trim().toUpperCase();
+
+    if(val === FLAG) {
+      /* ── CORRECT ── */
+      markDot(attempts, 'correct');
+      ctfResult.style.color = '#10b981';
+      ctfResult.innerHTML   = '🚩 FLAG ACCEPTED — Initiating vault access protocol...';
+      ctfInput.disabled     = ctfSubmit.disabled = true;
+      gateOpen              = true;
+
+      // Reveal all chars
+      document.querySelectorAll('.char-box').forEach((box,i) => {
+        box.classList.add('revealed');
+        box.querySelector('.char-plain').textContent = FLAG[i];
+      });
+
+      setTimeout(() => {
+        accessEl.classList.add('active');
+        launchParticles();
+        setTimeout(() => {
+          accessEl.classList.remove('active');
+          ctfGate.style.opacity   = '0';
+          ctfGate.style.transform = 'scale(1.05)';
+          setTimeout(() => {
+            ctfGate.style.display = 'none';
+            document.body.style.overflow = '';
+            gatedEl.classList.add('unlocked');
+            AOS.init({ once: true, duration: 800, easing: 'ease-out-cubic' });
+            animateArcs();
+            animateStats();
+          }, 700);
+        }, 2800);
+      }, 700);
+
+    } else {
+      /* ── WRONG ── */
+      attempts++;
+      markDot(attempts-1, 'used');
+      attText.textContent = `Attempts: ${attempts} / ${MAX_TRIES}`;
+      const left = MAX_TRIES - attempts;
+      if(left <= 0){
+        ctfResult.style.color = '#ef4444';
+        ctfResult.innerHTML   = '🔒 Max attempts reached. Reload to retry.';
+        ctfInput.disabled = ctfSubmit.disabled = true;
+      } else {
+        ctfResult.style.color = '#ef4444';
+        ctfResult.innerHTML   = `❌ Incorrect. ${left} attempt${left===1?'':'s'} remaining.`;
+        ctfInput.style.color  = '#ef4444';
+        setTimeout(() => { ctfInput.style.color=''; }, 600);
+      }
+    }
+  });
+
+  function markDot(idx, cls){
+    const d = document.getElementById('dot'+idx);
+    if(d) d.classList.add(cls);
+  }
+
+  /* =====================================================
+     PARTICLE BURST
+     ===================================================== */
+  function launchParticles(){
+    const canvas = document.getElementById('particleCanvas');
+    if(!canvas) return;
+    const ctx = canvas.getContext('2d');
+    canvas.width  = window.innerWidth;
+    canvas.height = window.innerHeight;
+    const cx = canvas.width/2, cy = canvas.height/2;
+    const particles = Array.from({length:120}, () => ({
+      x: cx, y: cy,
+      vx: (Math.random()-0.5)*14,
+      vy: (Math.random()-0.5)*14,
+      r:  Math.random()*4+2,
+      color: ['#10b981','#a78bfa','#06b6d4','#f59e0b'][Math.floor(Math.random()*4)],
+      life: 1
+    }));
+    function draw(){
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      particles.forEach(p => {
+        p.x += p.vx; p.y += p.vy; p.vy += 0.3; p.life -= 0.018;
+        if(p.life <= 0) return;
+        ctx.globalAlpha = p.life;
+        ctx.fillStyle   = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+        ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+      if(particles.some(p => p.life>0)) requestAnimationFrame(draw);
+    }
+    draw();
+  }
+
+  /* =====================================================
+     SCORE ARCS ANIMATION
+     ===================================================== */
+  function animateArcs(){
+    document.querySelectorAll('.arc-fill').forEach(arc => {
+      const score     = parseFloat(arc.dataset.score) || 0;
+      const total     = 188.5; // 2π*30
+      const offset    = total - (score/100)*total;
+      setTimeout(() => { arc.style.strokeDashoffset = offset; }, 400);
+    });
+  }
+
+  /* =====================================================
+     STATS COUNT-UP
+     ===================================================== */
+  function animateStats(){
+    document.querySelectorAll('.stat-tile .num').forEach(el => {
+      const target = parseInt(el.dataset.target);
+      const dur    = target > 100 ? 2000 : 1000;
+      const step   = target / (dur/16);
+      let cur      = 0;
+      const t      = setInterval(() => {
+        cur = Math.min(cur+step, target);
+        el.textContent = Math.floor(cur) + (target===895?'+':target===7||target===5||target===1?'':'');
+        if(cur>=target){ el.textContent = target+(target===895?'+':''); clearInterval(t); }
+      }, 16);
+    });
+  }
+
+  /* Block scroll while gate is open */
+  document.body.style.overflow = 'hidden';
+  </script>
+</body>
+</html>
